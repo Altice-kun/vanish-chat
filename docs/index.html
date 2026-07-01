@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>vanish:// — 消えるチャット</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>▚</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="crt-overlay" aria-hidden="true"></div>
+
+<div class="terminal" role="application" aria-label="消えるチャット">
+
+  <header class="titlebar">
+    <div class="dots" aria-hidden="true"><span></span><span></span><span></span></div>
+    <div class="titlebar-path" id="titlebarPath">vanish://general</div>
+    <div class="titlebar-status">
+      <span class="status-dot" id="connDot" title="接続状態"></span>
+      <span id="connLabel">connecting…</span>
+    </div>
+  </header>
+
+  <section class="ttl-strip">
+    <span class="ttl-label">retention</span>
+    <div class="ttl-select-wrap">
+      <select id="ttlSelect" aria-label="ログの保持時間">
+        <option value="30">30秒</option>
+        <option value="60">1分</option>
+        <option value="300">5分</option>
+        <option value="1800">30分</option>
+        <option value="3600" selected>1時間</option>
+        <option value="21600">6時間</option>
+        <option value="86400">24時間</option>
+      </select>
+    </div>
+    <span class="ttl-note">この設定は全員に共有されます</span>
+    <span class="msg-count" id="msgCount">0 lines</span>
+  </section>
+
+  <main class="log" id="log" aria-live="polite">
+    <div class="boot-line">$ connecting to vanish store…</div>
+  </main>
+
+  <footer class="composer">
+    <span class="prompt-nick" id="promptNick">guest</span><span class="prompt-caret">@</span><span class="prompt-host">vanish</span><span class="prompt-sep">:~$</span>
+    <input id="msgInput" type="text" maxlength="500" autocomplete="off" placeholder="メッセージを入力して Enter" disabled>
+    <button id="nickBtn" type="button" title="ニックネームを変更">nick</button>
+  </footer>
+</div>
+
+<div class="modal-backdrop" id="nickModal">
+  <div class="modal">
+    <div class="modal-head">$ whoami --set</div>
+    <p class="modal-copy">このチャットで使うニックネームを入力してください。ブラウザにだけ保存され、いつでも変更できます。</p>
+    <input id="nickInput" type="text" maxlength="20" autocomplete="off" placeholder="例: altice">
+    <div class="modal-actions">
+      <button id="nickSubmit" type="button">入室する</button>
+    </div>
+    <p class="modal-warn" id="configWarn"></p>
+  </div>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.13.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.13.0/firebase-database-compat.js"></script>
+<script src="firebase-config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
